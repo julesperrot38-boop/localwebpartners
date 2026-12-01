@@ -51,7 +51,7 @@ const CGU = () => {
             <section>
               <h2 className="text-xl font-semibold mb-3" style={{ color: 'hsl(var(--silver))' }}>5. Propriété Intellectuelle</h2>
               <p>Tous contenus (textes, logos, visuels, sites portfolio) sont propriété exclusive de LocalWeb Partners ou licenciés. Toute reproduction sans autorisation écrite est interdite (art. L.335-2 CPI).</p>
-              <p className="mt-3">Les sites portfolio présentés (lasicilienne.lovable.app, duckebarber.lovable.app, etc.) sont propriétés de leurs clients respectifs.</p>
+              <p className="mt-3">Les sites portfolio présentés (tikoban.com, cristinabalaceanu.com) sont propriétés de leurs clients respectifs.</p>
             </section>
 
             <section>

@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SEOHead from '@/components/SEOHead';
 import { useTranslation } from '@/contexts/LanguageContext';
-import FeatureCarousel from '@/components/ui/feature-carousel';
+import ClientProjects from '@/components/portfolio/ClientProjects';
 import { ExternalLink } from 'lucide-react';
 
 const fadeUp = {
@@ -18,7 +18,7 @@ const Portfolio = () => {
     <div className="min-h-screen" style={{ background: 'hsl(var(--bg-dark))' }}>
       <SEOHead 
         title="Portfolio LocalWeb Partners - Nos Réalisations Sites Web"
-        description="Découvrez nos réalisations : Aurora, Ducke Barber, Fitness Squad, L'Éclipse. Sites web professionnels entreprises locales."
+        description="Découvrez nos réalisations : Ti Koban, food truck de pizzas artisanales à Arzon, et Cristina Balaceanu, conseil en création d'entreprise à Malte."
         keywords="portfolio agence web, réalisations site web, exemples sites vitrine"
         canonicalUrl="https://localwebpartners.fr/portfolio"
       />
@@ -35,7 +35,7 @@ const Portfolio = () => {
         </div>
       </header>
 
-      <FeatureCarousel />
+      <ClientProjects />
 
       {/* CTA */}
       <motion.section

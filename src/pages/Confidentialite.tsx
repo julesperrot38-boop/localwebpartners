@@ -102,12 +102,10 @@ const Confidentialite = () => {
 
             <section>
               <h2 className="text-xl font-semibold mb-3" style={{ color: 'hsl(var(--silver))' }}>9. Sites tiers (Portfolio)</h2>
-              <p className="mb-3">Les sites présentés restent notre propriété :</p>
+              <p className="mb-3">Les sites clients présentés dans notre portfolio appartiennent à leurs propriétaires respectifs :</p>
               <ul className="list-disc list-inside space-y-1 ml-4">
-                <li>lasicilienne.lovable.app</li>
-                <li>duckebarber.lovable.app</li>
-                <li>fitnesssquad.lovable.app</li>
-                <li>eclipsee.lovable.app</li>
+                <li>tikoban.com</li>
+                <li>cristinabalaceanu.com</li>
               </ul>
               <p className="mt-3">LocalWeb Partners n'est pas responsable de leurs politiques de confidentialité.</p>
             </section>
