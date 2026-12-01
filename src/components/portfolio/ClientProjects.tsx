@@ -1,53 +1,41 @@
-import { motion } from 'framer-motion';
-import { ArrowUpRight, MapPin } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { useTranslation } from '@/contexts/LanguageContext';
 import { tr, type L10n } from '@/lib/pricing';
+import { ProjectDeck, type Project } from '@/components/ui/scroll-stacking-cards';
 
 const l = (fr: string, en: string, es: string, de: string, mt: string): L10n => ({ fr, en, es, de, mt });
 
-interface Project {
-  id: string;
-  name: string;
-  url: string;
-  host: string;
-  image: string;
-  category: L10n;
-  place: L10n;
-  description: L10n;
-}
-
-/* Real client websites. The screenshot is the site's landing page; clicking it opens the live site. */
-const PROJECTS: Project[] = [
+/* Real client websites. The screenshot is the site's landing page; the corner button opens the live site. */
+const PROJECTS = [
   {
-    id: 'tikoban',
     name: 'Ti Koban',
     url: 'https://tikoban.com',
-    host: 'tikoban.com',
     image: '/images/portfolio/tikoban.webp',
+    accent: '#2f5a1d',
     category: l('Food truck · Pizzeria artisanale', 'Food truck · Artisan pizzeria', 'Food truck · Pizzería artesanal', 'Foodtruck · Handwerkliche Pizzeria', 'Food truck · Pizzerija artiġjanali'),
     place: l('Arzon, Presqu\'île de Rhuys', 'Arzon, Rhuys peninsula, France', 'Arzon, península de Rhuys, Francia', 'Arzon, Halbinsel Rhuys, Frankreich', 'Arzon, peniżola ta\' Rhuys, Franza'),
-    description: l(
-      'Site vitrine pour un food truck de pizzas artisanales : la carte, les horaires, les points de vente et la commande par téléphone en un clic.',
-      'Showcase website for an artisan pizza food truck: menu, opening hours, pitches and one-tap phone ordering.',
-      'Sitio web para un food truck de pizzas artesanales: carta, horarios, puntos de venta y pedido por teléfono en un clic.',
-      'Website für einen Foodtruck mit handgemachter Pizza: Speisekarte, Öffnungszeiten, Standorte und Bestellung per Anruf mit einem Klick.',
-      'Sit għal food truck ta\' pizzas artiġjanali: il-menu, il-ħinijiet, il-postijiet u ordni bit-telefon bi klikk waħda.',
+    summary: l(
+      'Site vitrine pour un food truck de pizzas artisanales : carte, horaires, points de vente et commande par téléphone.',
+      'Showcase website for an artisan pizza food truck: menu, opening hours, pitches and phone ordering.',
+      'Sitio web para un food truck de pizzas artesanales: carta, horarios, puntos de venta y pedido por teléfono.',
+      'Website für einen Pizza-Foodtruck: Speisekarte, Öffnungszeiten, Standorte und Bestellung per Telefon.',
+      'Sit għal food truck ta\' pizzas artiġjanali: menu, ħinijiet, postijiet u ordni bit-telefon.',
     ),
   },
   {
-    id: 'cristina-balaceanu',
     name: 'Cristina Balaceanu',
     url: 'https://cristinabalaceanu.com',
-    host: 'cristinabalaceanu.com',
     image: '/images/portfolio/cristina-balaceanu.webp',
+    accent: '#6d0064',
     category: l('Conseil & création d\'entreprise', 'Business consulting & company setup', 'Consultoría y creación de empresas', 'Unternehmensberatung & Firmengründung', 'Konsulenza u twaqqif ta\' kumpaniji'),
     place: l('Malte', 'Malta', 'Malta', 'Malta', 'Malta'),
-    description: l(
-      'Site pour une consultante qui accompagne entrepreneurs et investisseurs dans leur implantation à Malte : services, coaching et prise de contact.',
-      'Website for a consultant who helps entrepreneurs and investors set up in Malta: services, coaching and contact.',
-      'Sitio para una consultora que acompaña a emprendedores e inversores a establecerse en Malta: servicios, coaching y contacto.',
-      'Website für eine Beraterin, die Gründer und Investoren bei der Ansiedlung auf Malta begleitet: Leistungen, Coaching und Kontakt.',
-      'Sit għal konsulenta li tgħin lill-intraprendituri u lill-investituri jistabbilixxu ruħhom f\'Malta: servizzi, coaching u kuntatt.',
+    summary: l(
+      'Site pour une consultante qui accompagne entrepreneurs et investisseurs dans leur implantation à Malte.',
+      'Website for a consultant who helps entrepreneurs and investors set up in Malta.',
+      'Sitio para una consultora que acompaña a emprendedores e inversores a establecerse en Malta.',
+      'Website für eine Beraterin, die Gründer und Investoren bei der Ansiedlung auf Malta begleitet.',
+      'Sit għal konsulenta li tgħin lill-intraprendituri u lill-investituri jistabbilixxu ruħhom f\'Malta.',
     ),
   },
 ];
@@ -56,114 +44,84 @@ const TEXT = {
   eyebrow: l('Réalisations', 'Our work', 'Trabajos', 'Projekte', 'Ix-xogħol tagħna'),
   title: l('Ce que nous avons créé', 'What we have built', 'Lo que hemos creado', 'Was wir gestaltet haben', 'Dak li bnejna'),
   subtitle: l(
-    'Des sites en ligne, pour de vraies entreprises. Cliquez sur un projet pour le visiter.',
-    'Live websites for real businesses. Click a project to visit it.',
-    'Sitios en línea para empresas reales. Haz clic en un proyecto para visitarlo.',
-    'Echte Websites für echte Unternehmen. Klicken Sie auf ein Projekt, um es zu besuchen.',
-    'Siti online għal negozji veri. Agħfas fuq proġett biex iżżuru.',
+    'De vrais sites, en ligne, pour de vraies entreprises. Faites défiler pour les découvrir, puis cliquez pour les visiter.',
+    'Real websites, live, for real businesses. Scroll to discover them, then click to visit.',
+    'Sitios reales, en línea, para empresas reales. Desplázate para descubrirlos y haz clic para visitarlos.',
+    'Echte Websites, online, für echte Unternehmen. Scrollen Sie, um sie zu entdecken, und klicken Sie, um sie zu besuchen.',
+    'Siti veri, online, għal negozji veri. Agħmel scroll biex tiskoprihom u agħfas biex iżżurhom.',
   ),
-  visit: l('Visiter le site', 'Visit the website', 'Visitar el sitio', 'Website besuchen', 'Żur is-sit'),
+  visit: l('Visiter', 'Visit', 'Visitar', 'Besuchen', 'Żur'),
   newTab: l('s\'ouvre dans un nouvel onglet', 'opens in a new tab', 'se abre en una nueva pestaña', 'öffnet in neuem Tab', 'jiftaħ f\'tab ġdida'),
+  homepage: l('Page d\'accueil de', 'Homepage of', 'Página de inicio de', 'Startseite von', 'Il-paġna ewlenija ta\''),
+  region: l('Nos réalisations', 'Our projects', 'Nuestros proyectos', 'Unsere Projekte', 'Il-proġetti tagħna'),
+  nextKicker: l('Et ensuite ?', 'What\'s next?', '¿Y ahora?', 'Und als Nächstes?', 'U issa?'),
+  nextTitle: l('Votre site pourrait être le prochain.', 'Your website could be next.', 'Tu sitio podría ser el próximo.', 'Ihre Website könnte die nächste sein.', 'Is-sit tiegħek jista\' jkun li jmiss.'),
+  nextText: l(
+    'Parlez-nous de votre activité : maquette et devis offerts, réponse sous 24 h.',
+    'Tell us about your business: free mockup and quote, reply within 24 h.',
+    'Cuéntanos tu actividad: maqueta y presupuesto gratis, respuesta en 24 h.',
+    'Erzählen Sie uns von Ihrem Unternehmen: kostenloser Entwurf und Angebot, Antwort in 24 Std.',
+    'Għidilna dwar in-negozju tiegħek: mockup u kwotazzjoni b\'xejn, tweġiba fi 24 siegħa.',
+  ),
+  nextCta: l('Démarrer mon projet', 'Start my project', 'Empezar mi proyecto', 'Mein Projekt starten', 'Ibda l-proġett tiegħi'),
 };
 
-const ease = [0.16, 1, 0.3, 1] as [number, number, number, number];
+const GROUND = '#121212';
 
 export default function ClientProjects() {
   const { language } = useTranslation();
+  const projects: Project[] = PROJECTS.map((p) => ({
+    name: p.name,
+    url: p.url,
+    image: p.image,
+    accent: p.accent,
+    category: tr(p.category, language),
+    place: tr(p.place, language),
+    summary: tr(p.summary, language),
+  }));
+
+  const finale = (
+    <div
+      className="relative flex aspect-[16/10] w-full flex-col items-center justify-center overflow-hidden px-6 text-center max-sm:aspect-[4/5]"
+      style={{ background: `radial-gradient(80% 70% at 50% 40%, hsl(var(--accent-teal) / 0.28), transparent 70%), ${GROUND}` }}
+    >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'radial-gradient(hsl(0 0% 100%) 1px, transparent 1px)', backgroundSize: '22px 22px' }} />
+      <p className="relative font-mono text-xs uppercase tracking-[0.25em]" style={{ color: 'hsl(var(--accent-teal))' }}>// {tr(TEXT.nextKicker, language)}</p>
+      <h3 className="relative mt-4 max-w-[16ch] text-4xl font-extrabold leading-[1] tracking-tight sm:text-6xl" style={{ color: 'hsl(var(--silver))' }}>
+        {tr(TEXT.nextTitle, language)}
+      </h3>
+      <p className="relative mt-5 max-w-md text-base sm:text-lg" style={{ color: 'hsl(var(--silver) / 0.75)' }}>{tr(TEXT.nextText, language)}</p>
+      <Link
+        to="/contact"
+        className="relative mt-8 inline-flex items-center gap-2 px-8 py-4 text-[0.75rem] font-extrabold uppercase tracking-[0.2em] transition-transform duration-300 hover:-translate-y-1"
+        style={{ background: 'hsl(var(--accent-teal))', color: 'hsl(var(--bg-dark))', clipPath: 'polygon(0 0, 100% 0, 100% 70%, 90% 100%, 0 100%)' }}
+      >
+        {tr(TEXT.nextCta, language)}
+        <ArrowRight size={16} aria-hidden="true" />
+      </Link>
+    </div>
+  );
 
   return (
-    <section className="w-full py-20" style={{ background: 'hsl(var(--bg-section))', borderTop: '1px solid hsl(0 0% 88% / 0.08)' }} aria-labelledby="projects-heading">
-      <div className="container mx-auto px-4 lg:px-8">
-        <div className="mb-12 max-w-2xl">
+    <div style={{ background: GROUND, borderTop: '1px solid hsl(0 0% 88% / 0.08)' }}>
+      <div className="container mx-auto px-4 pb-4 pt-20 lg:px-8">
+        <div className="max-w-2xl">
           <span className="section-eyebrow">{tr(TEXT.eyebrow, language)}</span>
-          <h2 id="projects-heading" className="mb-4 text-3xl font-bold md:text-4xl" style={{ color: 'hsl(var(--silver))' }}>
-            {tr(TEXT.title, language)}
-          </h2>
+          <h2 className="mb-4 text-3xl font-bold md:text-4xl" style={{ color: 'hsl(var(--silver))' }}>{tr(TEXT.title, language)}</h2>
           <p className="text-lg" style={{ color: 'hsl(var(--silver) / 0.7)' }}>{tr(TEXT.subtitle, language)}</p>
         </div>
-
-        <div className="grid gap-10 lg:grid-cols-2">
-          {PROJECTS.map((p, i) => (
-            <motion.article
-              key={p.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.7, delay: i * 0.12, ease }}
-            >
-              <a
-                href={p.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--accent-teal))] focus-visible:ring-offset-4 focus-visible:ring-offset-[hsl(var(--bg-section))]"
-                aria-label={`${tr(TEXT.visit, language)} ${p.name} (${tr(TEXT.newTab, language)})`}
-              >
-                {/* browser frame */}
-                <div
-                  className="overflow-hidden rounded-2xl transition-all duration-500 group-hover:-translate-y-1"
-                  style={{ background: 'hsl(var(--bg-card))', border: '1px solid hsl(0 0% 88% / 0.1)', boxShadow: '0 30px 60px -30px #000' }}
-                >
-                  <div className="flex items-center gap-3 px-4 py-3" style={{ borderBottom: '1px solid hsl(0 0% 88% / 0.08)' }}>
-                    <span className="flex gap-1.5" aria-hidden="true">
-                      <i className="h-2.5 w-2.5 rounded-full" style={{ background: '#ff5f57' }} />
-                      <i className="h-2.5 w-2.5 rounded-full" style={{ background: '#febc2e' }} />
-                      <i className="h-2.5 w-2.5 rounded-full" style={{ background: '#28c840' }} />
-                    </span>
-                    <span
-                      className="flex flex-1 items-center justify-center gap-1.5 truncate rounded-md px-3 py-1 font-mono text-xs"
-                      style={{ background: 'hsl(var(--bg-dark))', color: 'hsl(var(--silver) / 0.7)' }}
-                    >
-                      <span aria-hidden="true">🔒</span> {p.host}
-                    </span>
-                    <ArrowUpRight size={16} style={{ color: 'hsl(var(--silver) / 0.5)' }} className="transition-colors group-hover:text-[hsl(var(--accent-teal))]" aria-hidden="true" />
-                  </div>
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <img
-                      src={p.image}
-                      alt={`Page d'accueil du site ${p.name}`}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                      style={{ background: 'hsl(var(--bg-dark) / 0.45)' }}
-                    >
-                      <span
-                        className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
-                        style={{ background: 'hsl(var(--accent-teal))', color: 'hsl(var(--bg-dark))' }}
-                      >
-                        {tr(TEXT.visit, language)}
-                        <ArrowUpRight size={16} />
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* details */}
-                <div className="mt-6 px-1">
-                  <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
-                    <span className="rounded-full px-3 py-1 font-semibold" style={{ background: 'hsl(var(--accent-teal) / 0.14)', color: 'hsl(var(--accent-teal))' }}>
-                      {tr(p.category, language)}
-                    </span>
-                    <span className="inline-flex items-center gap-1" style={{ color: 'hsl(var(--silver) / 0.6)' }}>
-                      <MapPin size={13} aria-hidden="true" />
-                      {tr(p.place, language)}
-                    </span>
-                  </div>
-                  <h3 className="text-2xl font-bold" style={{ color: 'hsl(var(--silver))' }}>{p.name}</h3>
-                  <p className="mt-2 leading-relaxed" style={{ color: 'hsl(var(--silver) / 0.7)' }}>{tr(p.description, language)}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold transition-all group-hover:gap-2.5" style={{ color: 'hsl(var(--accent-teal))' }}>
-                    {tr(TEXT.visit, language)} · {p.host}
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </span>
-                </div>
-              </a>
-            </motion.article>
-          ))}
-        </div>
       </div>
-    </section>
+      <ProjectDeck
+        projects={projects}
+        ground={GROUND}
+        finale={finale}
+        labels={{
+          visit: tr(TEXT.visit, language),
+          newTab: tr(TEXT.newTab, language),
+          homepage: (h) => `${tr(TEXT.homepage, language)} ${h}`,
+          region: tr(TEXT.region, language),
+        }}
+      />
+    </div>
   );
 }
